@@ -10,6 +10,9 @@ from what the caller claims, and no AI model does the grading.
 Limbo is an entry to the **Open Agentic Web Challenge**. It follows the Worldwide Agentic Web MVP
 spec, Profile 0.3, and runs the challenge's own browser runtime, unchanged.
 
+**Live site:** https://limbo-fawn-one.vercel.app (Ask Limbo works without a key)
+**Demo video (2:59):** https://youtu.be/BJkxDVKdRvI
+
 - [The problem](#the-problem)
 - [What Limbo found](#what-limbo-found)
 - [How the lab works](#how-the-lab-works)
@@ -18,6 +21,7 @@ spec, Profile 0.3, and runs the challenge's own browser runtime, unchanged.
 - [The recovery contract](#the-recovery-contract)
 - [Ask Limbo: the site is also an agent](#ask-limbo-the-site-is-also-an-agent)
 - [Run it locally](#run-it-locally)
+- [Deploy on Vercel](#deploy-on-vercel)
 - [Repository layout](#repository-layout)
 - [Limits](#limits)
 
@@ -236,6 +240,40 @@ node $SKILL/scripts/build_network.mjs limbo/limbo.hocon --manifest limbo/agent-m
 python3 tools/build_pages.py
 ```
 
+## Deploy on Vercel
+
+The live site is deployed from `limbo/` with publisher-funded chat, so visitors can use Ask Limbo
+without their own key.
+
+- [`limbo/vercel-build.mjs`](limbo/vercel-build.mjs) copies the site to `public/`. When the
+  deployment has a Gemini key, it points the manifest's `llm_router` at the deployment's own
+  `/api/v1`, marked `publisher_funded`.
+- [`limbo/api/v1/chat/completions.mjs`](limbo/api/v1/chat/completions.mjs) forwards Ask Limbo's
+  chat requests to Gemini's OpenAI-compatible endpoint. The key stays in Vercel's environment and
+  never reaches the browser.
+- [`limbo/vercel.json`](limbo/vercel.json) sends the same headers as the challenge's site server:
+  open CORS on the public agent files and a strict CSP on the runtime's sandbox worker.
+
+The function only spends the key on Ask Limbo itself:
+
+- Requests must come from Limbo's own pages.
+- The system prompt and tool list must match Ask Limbo's exactly, checked by SHA-256. A different
+  prompt, extra tools or extra fields are refused before any model call.
+- Requests are capped in size, and replies at 2,048 tokens. There is no rate limit.
+
+To deploy your own copy:
+
+```shell
+cd limbo
+vercel env add GEMINI_API_KEYS production    # one or more keys, comma-separated
+vercel env add GEMINI_MODELS production      # e.g. gemini-3-flash-preview,gemini-3.6-flash
+vercel deploy --prod
+```
+
+If you change Ask Limbo's instructions or tools, the function refuses requests until its
+fingerprints are updated. Vercel's logs print the new values; set them as `LIMBO_PROMPT_SHA256`
+and `LIMBO_TOOLS_SHA256`.
+
 ## Repository layout
 
 | Path | What it is |
@@ -248,6 +286,7 @@ python3 tools/build_pages.py
 | `limbo/bridge/` | Actions shared with other agentic websites |
 | `limbo/bench/run.mjs`, `limbo/data/` | Benchmark runner and its results |
 | `limbo/tests/` | Conformance and engine tests |
+| `limbo/api/`, `limbo/vercel-build.mjs`, `limbo/vercel.json` | Vercel deployment: publisher-funded chat function, build step and headers |
 | [`devserver/`](devserver/) | Local server that answers Ask Limbo with Gemini, with the key kept server-side |
 | [`tools/`](tools/) | Builds the six pages from one shared header, nav and footer |
 | [`vendor/agentic-web/`](vendor/agentic-web/) | The challenge's agentic-web repository, unchanged (Apache 2.0) |

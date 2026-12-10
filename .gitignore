@@ -12,3 +12,6 @@ node_modules/
 video/
 __pycache__/
 *.pyc
+
+# Vercel CLI link (local)
+.vercel/
