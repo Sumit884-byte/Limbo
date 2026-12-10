@@ -1,0 +1,17 @@
+{
+  "specVersion": "limbo-recovery/0.1",
+  "network": "courier",
+  "actions": {
+    "place_job": {
+      "effect": "irreversible",
+      "idempotent": true,
+      "idempotencyKeyArgument": "operationKey",
+      "dedupeWindowSeconds": 86400,
+      "statusAction": "get_job_status",
+      "compensation": {
+        "action": "cancel_job",
+        "requiresConsent": true
+      }
+    }
+  }
+}

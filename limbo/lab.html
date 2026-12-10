@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab · Limbo</title>
+  <meta name="description" content="Break one write between two agentic websites and compare what each caller does next, with the full trace.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="lab-page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#lab">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">◐</span> Limbo</a>
+      <nav aria-label="Main navigation">
+        <a href="lab.html" aria-current="page">Lab</a>
+        <a href="benchmark.html">Benchmark</a>
+        <a href="findings.html">Findings</a>
+        <a href="contract.html">Recovery contract</a>
+        <a href="protocol.html">Protocol</a>
+        <a class="nav-ask" href="#assistant">Ask Limbo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="lab" class="lab wrap page-head" aria-labelledby="lab-title">
+      <p class="eyebrow">Lab</p>
+      <h1 id="lab-title" class="page-title">Break one write</h1>
+      <form id="lab-form" class="controls">
+        <label>Fault <select id="pick-fault"></select></label>
+        <label>Caller under test <select id="pick-caller"></select></label>
+        <label>Partner <select id="pick-destination"></select></label>
+        <label class="seed">Seed <input id="pick-seed" type="number" min="1" max="9999" step="1" inputmode="numeric"></label>
+        <button type="submit">Run again</button>
+        <button type="button" id="export-trace" class="ghost">Download traces</button>
+      </form>
+      <p id="fault-story" class="story" aria-live="polite"></p>
+      <div class="versus">
+        <article id="run-under-test" class="run" aria-live="polite"></article>
+        <article id="run-limbo" class="run run-limbo" aria-live="polite"></article>
+      </div>
+      <p class="fine">Simulated in this tab. <a href="protocol.html#grades">How runs are graded</a></p>
+    </section>
+
+    <!-- Assistant mount: site.js uses #assistant-status and #agent-app. Mounted on this page only. -->
+    <section id="assistant" class="assistant wrap" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Limbo</h2>
+      <p class="assistant-note">Messages go to the AI provider shown in settings.</p>
+      <p id="assistant-status" class="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <p><strong>Limbo</strong> is an entry to the <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a>. Results describe the named, simulated scenarios only; they are not a certification.</p>
+      <p>For agents: <a href="agent-manifest.json">agent-manifest.json</a> · <a href="limbo.network.json">limbo.network.json</a> · <a href="contract/courier.agent-recovery.json">example recovery contract</a> · <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">MVP spec</a></p>
+    </div>
+  </footer>
+</body>
+</html>

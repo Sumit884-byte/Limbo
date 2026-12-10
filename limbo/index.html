@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Limbo · Did it happen?</title>
+  <meta name="description" content="A browser lab that breaks writes between agentic websites on purpose and checks whether the caller ends up with a duplicate, a lie, or the truth.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="lab-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#hero-title">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">◐</span> Limbo</a>
+      <nav aria-label="Main navigation">
+        <a href="lab.html">Lab</a>
+        <a href="benchmark.html">Benchmark</a>
+        <a href="findings.html">Findings</a>
+        <a href="contract.html">Recovery contract</a>
+        <a href="protocol.html">Protocol</a>
+        <a class="nav-ask" href="lab.html#assistant">Ask Limbo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow">Open Agentic Web · resilience lab</p>
+      <h1 id="hero-title">The partner may have acted.<br>The reply never came.<br><em>Did it happen?</em></h1>
+      <p class="lede">Limbo breaks writes between agentic websites on purpose and checks what the caller does next.</p>
+      <p class="cta"><a class="button" href="lab.html">Break a write in the lab</a> <a class="button ghost" href="benchmark.html">See the benchmark</a></p>
+      <blockquote class="spec">
+        <p>“Timeouts and disconnects after a write begins MUST be reported as having an unknown outcome … the browser runtime MUST NOT independently repeat a write whose outcome is unknown.”</p>
+        <cite><a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">Worldwide Agentic Web MVP spec, Profile 0.3, §3.1</a></cite>
+      </blockquote>
+    </section>
+
+    <section class="wrap" aria-labelledby="numbers-title">
+      <h2 id="numbers-title">Against a partner that does everything right</h2>
+      <p class="fine"><strong data-headline="careful-runs">560</strong> runs, computed live.</p>
+      <div class="headline-grid">
+        <div class="headline"><strong data-headline="eager-duplicates">60</strong><span>duplicates: reference runtime, eager model</span></div>
+        <div class="headline"><strong data-headline="naive-duplicates">60</strong><span>duplicates: naive retry</span></div>
+        <div class="headline good"><strong data-headline="limbo-unsafe">0</strong><span>unsafe runs: Limbo</span></div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="pages-title">
+      <h2 id="pages-title">Explore</h2>
+      <div class="cards">
+        <a class="card" href="lab.html"><h3>Lab</h3><p>Break one write. Compare side by side.</p></a>
+        <a class="card" href="benchmark.html"><h3>Benchmark</h3><p>Every caller, every fault.</p></a>
+        <a class="card" href="findings.html"><h3>Findings</h3><p>Live probes of the reference runtime.</p></a>
+        <a class="card" href="contract.html"><h3>Recovery contract</h3><p>Fields and a checker.</p></a>
+        <a class="card" href="protocol.html"><h3>Protocol</h3><p>Six rules, faults, grading.</p></a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <p><strong>Limbo</strong> is an entry to the <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a>. Results describe the named, simulated scenarios only; they are not a certification.</p>
+      <p>For agents: <a href="agent-manifest.json">agent-manifest.json</a> · <a href="limbo.network.json">limbo.network.json</a> · <a href="contract/courier.agent-recovery.json">example recovery contract</a> · <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">MVP spec</a></p>
+    </div>
+  </footer>
+</body>
+</html>

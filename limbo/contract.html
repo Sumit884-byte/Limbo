@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recovery contract · Limbo</title>
+  <meta name="description" content="limbo-recovery/0.1: a file a partner publishes at .well-known/agent-recovery.json to say how a caller can recover a write. Includes a checker.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="lab-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contract-title">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">◐</span> Limbo</a>
+      <nav aria-label="Main navigation">
+        <a href="lab.html">Lab</a>
+        <a href="benchmark.html">Benchmark</a>
+        <a href="findings.html">Findings</a>
+        <a href="contract.html" aria-current="page">Recovery contract</a>
+        <a href="protocol.html">Protocol</a>
+        <a class="nav-ask" href="lab.html#assistant">Ask Limbo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap page-head prose" aria-labelledby="contract-title">
+      <p class="eyebrow">Recovery contract · limbo-recovery/0.1</p>
+      <h1 id="contract-title" class="page-title">Say how to recover, then prove it</h1>
+      <p class="lede">Published at <code>.well-known/agent-recovery.json</code>.</p>
+    </section>
+
+    <section class="wrap prose" aria-labelledby="fields-title">
+      <h2 id="fields-title">Fields, per write action</h2>
+
+      <div class="table-scroll">
+        <table class="fields">
+          <thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>effect</code></th><td><code>write</code>, or <code>irreversible</code> for a write that cannot be taken back. Only write actions are listed.</td></tr>
+            <tr><th scope="row"><code>idempotent</code></th><td><code>true</code> when the partner records one job per key, however often the key is sent.</td></tr>
+            <tr><th scope="row"><code>idempotencyKeyArgument</code></th><td>The argument that carries the key. Required when <code>idempotent</code> is true.</td></tr>
+            <tr><th scope="row"><code>dedupeWindowSeconds</code></th><td>How long a key is remembered. At least 60.</td></tr>
+            <tr><th scope="row"><code>statusAction</code></th><td>A read action that answers “did this key happen?”. Without it, a caller can only say “unknown”.</td></tr>
+            <tr><th scope="row"><code>compensation</code></th><td>An undo, if any: <code>{"action": "cancel_job", "requiresConsent": true}</code>. <code>requiresConsent</code> must be true: undoing is a new write the visitor approves.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">No retry fields: the spec forbids repeating a write with an unknown outcome.</p>
+    </section>
+
+    <section id="contract" class="wrap" aria-labelledby="check-title">
+      <h2 id="check-title">Check a contract</h2>
+      <form id="contract-form" class="contract-form">
+        <label for="contract-input">Contract JSON</label>
+        <textarea id="contract-input" rows="18" spellcheck="false"></textarea>
+        <button type="submit">Check contract</button>
+      </form>
+      <div id="contract-result" class="contract-result" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <p><strong>Limbo</strong> is an entry to the <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a>. Results describe the named, simulated scenarios only; they are not a certification.</p>
+      <p>For agents: <a href="agent-manifest.json">agent-manifest.json</a> · <a href="limbo.network.json">limbo.network.json</a> · <a href="contract/courier.agent-recovery.json">example recovery contract</a> · <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">MVP spec</a></p>
+    </div>
+  </footer>
+</body>
+</html>

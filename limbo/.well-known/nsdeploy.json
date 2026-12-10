@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "limbo",
+      "front_man": "limbo_guide",
+      "aliases": [
+        "limbo",
+        "limbo_guide"
+      ],
+      "url": "limbo"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

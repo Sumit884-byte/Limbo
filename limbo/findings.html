@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Findings · Limbo</title>
+  <meta name="description" content="Live probes of the Open Agentic Web reference runtime: unknown outcomes after a timeout, and what happens when a model calls a write again.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="lab-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#runtime-title">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">◐</span> Limbo</a>
+      <nav aria-label="Main navigation">
+        <a href="lab.html">Lab</a>
+        <a href="benchmark.html">Benchmark</a>
+        <a href="findings.html" aria-current="page">Findings</a>
+        <a href="contract.html">Recovery contract</a>
+        <a href="protocol.html">Protocol</a>
+        <a class="nav-ask" href="lab.html#assistant">Ask Limbo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="runtime" class="wrap page-head" aria-labelledby="runtime-title">
+      <p class="eyebrow">Findings</p>
+      <h1 id="runtime-title" class="page-title">The reference runtime, tested live</h1>
+      <p class="lede">Run live on the challenge's own runtime code.</p>
+      <ol id="probes" class="probes"><li>Running probes…</li></ol>
+    </section>
+
+    <details class="wrap prose more">
+      <summary>What it means</summary>
+      <p>The runtime does what <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">the spec</a> asks: after a timeout it reports an unknown outcome and does not repeat the write by itself. The gap is one level up. The spec stops the runtime from retrying, but not the model. When a model calls the same tool again after an unknown receipt, the runtime gives the call a fresh request id, so even a partner that deduplicates by request id records a second job.</p>
+      <p>The second probe shows the opposite error. When the partner cannot be reached and nothing was sent, the runtime still says “unknown”. That is safe but unhelpful: the visitor is not told that trying again is fine. Limbo reports it as a definite failure.</p>
+      <p>That is why the benchmark has two reference callers. The cautious one stops and stays safe; the eager one causes the duplicates. Which you get depends on the model, not the runtime.</p>
+      <p>Limbo's answer sits beside the runtime: a key tied to the visitor's intent instead of the call, a status lookup before any resend, and a <a href="contract.html">recovery contract</a> that tells the caller which partners make that possible. The rules are on the <a href="protocol.html">protocol page</a>.</p>
+    </details>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <p><strong>Limbo</strong> is an entry to the <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a>. Results describe the named, simulated scenarios only; they are not a certification.</p>
+      <p>For agents: <a href="agent-manifest.json">agent-manifest.json</a> · <a href="limbo.network.json">limbo.network.json</a> · <a href="contract/courier.agent-recovery.json">example recovery contract</a> · <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">MVP spec</a></p>
+    </div>
+  </footer>
+</body>
+</html>

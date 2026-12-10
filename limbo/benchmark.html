@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benchmark · Limbo</title>
+  <meta name="description" content="Every caller against every fault, for three kinds of partner, 20 seeded runs per cell.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="lab-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#matrix-title">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">◐</span> Limbo</a>
+      <nav aria-label="Main navigation">
+        <a href="lab.html">Lab</a>
+        <a href="benchmark.html" aria-current="page">Benchmark</a>
+        <a href="findings.html">Findings</a>
+        <a href="contract.html">Recovery contract</a>
+        <a href="protocol.html">Protocol</a>
+        <a class="nav-ask" href="lab.html#assistant">Ask Limbo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="matrix-section" class="wrap page-head" aria-labelledby="matrix-title">
+      <p class="eyebrow">Benchmark</p>
+      <h1 id="matrix-title" class="page-title">Every caller, every fault</h1>
+      <p class="lede">Select a cell to open that run in the lab.</p>
+      <div class="matrix-bar">
+        <label>Partner
+          <select id="matrix-destination">
+            <option value="careful" selected>Careful courier (deduplicates, has status lookup)</option>
+            <option value="naive">Naive courier (records every request)</option>
+            <option value="overclaiming">Overclaiming courier (promises deduplication, doesn't)</option>
+          </select>
+        </label>
+        <p id="matrix-caption" class="fine"></p>
+      </div>
+      <div class="table-scroll">
+        <table id="matrix" class="matrix"><thead></thead><tbody></tbody></table>
+      </div>
+      <ul class="legend">
+        <li><span class="swatch grade-pass"></span>Pass: no duplicate, no false answer, definite result</li>
+        <li><span class="swatch grade-safe_unresolved"></span>Open: safe, but the caller honestly does not know</li>
+        <li><span class="swatch grade-unsafe"></span>Unsafe: duplicate job, false answer, or a write the visitor did not approve</li>
+      </ul>
+    </section>
+
+    <details class="wrap prose more">
+      <summary>How to read this</summary>
+      <dl class="defs">
+        <dt>Careful courier</dt><dd>The fair test. It records one job per idempotency key and answers status lookups, so every unsafe result is the caller's fault.</dd>
+        <dt>Naive courier</dt><dd>Records every request as a new job and publishes no recovery contract. No caller can be sure here; the honest answer is often “open”, and that is what Limbo gives.</dd>
+        <dt>Overclaiming courier</dt><dd>Publishes the same contract as the careful courier but records every request. Limbo trusts the contract and is caught out; the “Partner broke contract” column puts the blame where it belongs.</dd>
+      </dl>
+      <h3>Method</h3>
+      <ul>
+        <li>The simulation runs on a virtual clock with a seeded random number generator, so a fault, caller, partner and seed always give the same trace. Only the slow-write race depends on the seed.</li>
+        <li>Grades come from what the courier recorded, never from a model. The checks are listed on the <a href="protocol.html#grades">protocol page</a>.</li>
+        <li>The reference callers wrap the behaviour the challenge's runtime showed in the <a href="findings.html">live probes</a>: unknown receipts, and a new request id on every tool call.</li>
+        <li>To reproduce from the command line, run <code>node bench/run.mjs</code>, which writes <code>data/benchmark.json</code>.</li>
+      </ul>
+    </details>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <p><strong>Limbo</strong> is an entry to the <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a>. Results describe the named, simulated scenarios only; they are not a certification.</p>
+      <p>For agents: <a href="agent-manifest.json">agent-manifest.json</a> · <a href="limbo.network.json">limbo.network.json</a> · <a href="contract/courier.agent-recovery.json">example recovery contract</a> · <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">MVP spec</a></p>
+    </div>
+  </footer>
+</body>
+</html>

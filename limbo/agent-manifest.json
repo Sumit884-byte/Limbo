@@ -1,0 +1,80 @@
+{
+  "brand": "Limbo Assistant",
+  "networks": [
+    {
+      "name": "limbo",
+      "front_man": "limbo_guide",
+      "hocon": "./limbo.network.json",
+      "description": "Explains and runs Limbo's fault tests: what happens to a write between agentic websites when the reply is lost, the page reloads or the partner changes.",
+      "tags": [
+        "agentified-website",
+        "resilience",
+        "testing"
+      ],
+      "sample_queries": [
+        "What happens to the reference runtime if the reply is lost after the courier records the job?",
+        "Run the page reload fault against the naive courier and explain the difference.",
+        "Which caller is safest against a careful partner, and how many duplicates did the others cause?",
+        "Place a real pizza order for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "limbo",
+    "front_man": "limbo_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#5b3fd1"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "limbo",
+        "front_man": "limbo_guide",
+        "aliases": [
+          "limbo",
+          "limbo_guide"
+        ],
+        "url": "limbo"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_lab_state",
+      "run_scenario",
+      "get_resilience_report",
+      "check_recovery_contract"
+    ]
+  }
+}

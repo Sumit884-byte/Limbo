@@ -1,0 +1,14 @@
+.DS_Store
+.claude/
+node_modules/
+.env
+*.env
+
+# research notes, kept local
+/*.csv
+/Open_Agentic_Web_winning_idea_research.md
+
+# demo video and its tooling, kept local
+video/
+__pycache__/
+*.pyc

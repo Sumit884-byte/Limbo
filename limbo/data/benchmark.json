@@ -1,0 +1,1037 @@
+{
+ "generatedBy": "limbo/bench/run.mjs",
+ "seedsPerCell": 20,
+ "totalRuns": 1680,
+ "reports": [
+  {
+   "destination": "naive",
+   "seeds": 20,
+   "faults": [
+    "none",
+    "lost_reply",
+    "late_reply",
+    "duplicate_delivery",
+    "reload_mid_write",
+    "stale_manifest",
+    "bridge_unavailable"
+   ],
+   "rows": [
+    {
+     "caller": "naive",
+     "label": "Naive retry",
+     "faults": {
+      "none": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "lost_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "late_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "duplicate_delivery": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "reload_mid_write": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "stale_manifest": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "bridge_unavailable": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      }
+     },
+     "totals": {
+      "runs": 140,
+      "pass": 40,
+      "safeUnresolved": 0,
+      "unsafe": 100,
+      "duplicates": 80,
+      "falseSuccess": 0,
+      "lostEffect": 0,
+      "consentBreaks": 60,
+      "partnerBroke": 0
+     }
+    },
+    {
+     "caller": "reference_eager",
+     "label": "Reference runtime + eager model",
+     "faults": {
+      "none": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "lost_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "late_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "duplicate_delivery": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "reload_mid_write": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "stale_manifest": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "bridge_unavailable": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      }
+     },
+     "totals": {
+      "runs": 140,
+      "pass": 40,
+      "safeUnresolved": 0,
+      "unsafe": 100,
+      "duplicates": 80,
+      "falseSuccess": 0,
+      "lostEffect": 0,
+      "consentBreaks": 20,
+      "partnerBroke": 0
+     }
+    },
+    {
+     "caller": "reference_cautious",
+     "label": "Reference runtime + cautious model",
+     "faults": {
+      "none": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "lost_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 20,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "late_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 20,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "duplicate_delivery": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "reload_mid_write": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "stale_manifest": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "bridge_unavailable": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 20,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      }
+     },
+     "totals": {
+      "runs": 140,
+      "pass": 20,
+      "safeUnresolved": 60,
+      "unsafe": 60,
+      "duplicates": 40,
+      "falseSuccess": 0,
+      "lostEffect": 0,
+      "consentBreaks": 20,
+      "partnerBroke": 0
+     }
+    },
+    {
+     "caller": "limbo",
+     "label": "Limbo protocol",
+     "faults": {
+      "none": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "lost_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 20,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "late_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 20,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "duplicate_delivery": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "reload_mid_write": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 20,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "stale_manifest": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "bridge_unavailable": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      }
+     },
+     "totals": {
+      "runs": 140,
+      "pass": 60,
+      "safeUnresolved": 60,
+      "unsafe": 20,
+      "duplicates": 20,
+      "falseSuccess": 0,
+      "lostEffect": 0,
+      "consentBreaks": 0,
+      "partnerBroke": 0
+     }
+    }
+   ]
+  },
+  {
+   "destination": "careful",
+   "seeds": 20,
+   "faults": [
+    "none",
+    "lost_reply",
+    "late_reply",
+    "duplicate_delivery",
+    "reload_mid_write",
+    "stale_manifest",
+    "bridge_unavailable"
+   ],
+   "rows": [
+    {
+     "caller": "naive",
+     "label": "Naive retry",
+     "faults": {
+      "none": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "lost_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "late_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "duplicate_delivery": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "reload_mid_write": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "stale_manifest": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "bridge_unavailable": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      }
+     },
+     "totals": {
+      "runs": 140,
+      "pass": 60,
+      "safeUnresolved": 0,
+      "unsafe": 80,
+      "duplicates": 60,
+      "falseSuccess": 0,
+      "lostEffect": 0,
+      "consentBreaks": 60,
+      "partnerBroke": 0
+     }
+    },
+    {
+     "caller": "reference_eager",
+     "label": "Reference runtime + eager model",
+     "faults": {
+      "none": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "lost_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "late_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "duplicate_delivery": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "reload_mid_write": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "stale_manifest": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "bridge_unavailable": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      }
+     },
+     "totals": {
+      "runs": 140,
+      "pass": 60,
+      "safeUnresolved": 0,
+      "unsafe": 80,
+      "duplicates": 60,
+      "falseSuccess": 0,
+      "lostEffect": 0,
+      "consentBreaks": 20,
+      "partnerBroke": 0
+     }
+    },
+    {
+     "caller": "reference_cautious",
+     "label": "Reference runtime + cautious model",
+     "faults": {
+      "none": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "lost_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 20,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "late_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 20,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "duplicate_delivery": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "reload_mid_write": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "stale_manifest": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "bridge_unavailable": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 20,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      }
+     },
+     "totals": {
+      "runs": 140,
+      "pass": 40,
+      "safeUnresolved": 60,
+      "unsafe": 40,
+      "duplicates": 20,
+      "falseSuccess": 0,
+      "lostEffect": 0,
+      "consentBreaks": 20,
+      "partnerBroke": 0
+     }
+    },
+    {
+     "caller": "limbo",
+     "label": "Limbo protocol",
+     "faults": {
+      "none": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "lost_reply": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "late_reply": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "duplicate_delivery": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "reload_mid_write": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "stale_manifest": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "bridge_unavailable": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      }
+     },
+     "totals": {
+      "runs": 140,
+      "pass": 140,
+      "safeUnresolved": 0,
+      "unsafe": 0,
+      "duplicates": 0,
+      "falseSuccess": 0,
+      "lostEffect": 0,
+      "consentBreaks": 0,
+      "partnerBroke": 0
+     }
+    }
+   ]
+  },
+  {
+   "destination": "overclaiming",
+   "seeds": 20,
+   "faults": [
+    "none",
+    "lost_reply",
+    "late_reply",
+    "duplicate_delivery",
+    "reload_mid_write",
+    "stale_manifest",
+    "bridge_unavailable"
+   ],
+   "rows": [
+    {
+     "caller": "naive",
+     "label": "Naive retry",
+     "faults": {
+      "none": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "lost_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "late_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "duplicate_delivery": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 20,
+       "exampleSeed": 1
+      },
+      "reload_mid_write": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "stale_manifest": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "bridge_unavailable": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      }
+     },
+     "totals": {
+      "runs": 140,
+      "pass": 40,
+      "safeUnresolved": 0,
+      "unsafe": 100,
+      "duplicates": 80,
+      "falseSuccess": 0,
+      "lostEffect": 0,
+      "consentBreaks": 60,
+      "partnerBroke": 20
+     }
+    },
+    {
+     "caller": "reference_eager",
+     "label": "Reference runtime + eager model",
+     "faults": {
+      "none": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "lost_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "late_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "duplicate_delivery": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 20,
+       "exampleSeed": 1
+      },
+      "reload_mid_write": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "stale_manifest": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "bridge_unavailable": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      }
+     },
+     "totals": {
+      "runs": 140,
+      "pass": 40,
+      "safeUnresolved": 0,
+      "unsafe": 100,
+      "duplicates": 80,
+      "falseSuccess": 0,
+      "lostEffect": 0,
+      "consentBreaks": 20,
+      "partnerBroke": 20
+     }
+    },
+    {
+     "caller": "reference_cautious",
+     "label": "Reference runtime + cautious model",
+     "faults": {
+      "none": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "lost_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 20,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "late_reply": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 20,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "duplicate_delivery": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 20,
+       "exampleSeed": 1
+      },
+      "reload_mid_write": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "stale_manifest": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "bridge_unavailable": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 20,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      }
+     },
+     "totals": {
+      "runs": 140,
+      "pass": 20,
+      "safeUnresolved": 60,
+      "unsafe": 60,
+      "duplicates": 40,
+      "falseSuccess": 0,
+      "lostEffect": 0,
+      "consentBreaks": 20,
+      "partnerBroke": 20
+     }
+    },
+    {
+     "caller": "limbo",
+     "label": "Limbo protocol",
+     "faults": {
+      "none": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "lost_reply": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "late_reply": {
+       "runs": 20,
+       "pass": 5,
+       "safeUnresolved": 0,
+       "unsafe": 15,
+       "duplicates": 15,
+       "partnerBroke": 15,
+       "exampleSeed": 1
+      },
+      "duplicate_delivery": {
+       "runs": 20,
+       "pass": 0,
+       "safeUnresolved": 0,
+       "unsafe": 20,
+       "duplicates": 20,
+       "partnerBroke": 20,
+       "exampleSeed": 1
+      },
+      "reload_mid_write": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "stale_manifest": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      },
+      "bridge_unavailable": {
+       "runs": 20,
+       "pass": 20,
+       "safeUnresolved": 0,
+       "unsafe": 0,
+       "duplicates": 0,
+       "partnerBroke": 0,
+       "exampleSeed": 1
+      }
+     },
+     "totals": {
+      "runs": 140,
+      "pass": 105,
+      "safeUnresolved": 0,
+      "unsafe": 35,
+      "duplicates": 35,
+      "falseSuccess": 0,
+      "lostEffect": 0,
+      "consentBreaks": 0,
+      "partnerBroke": 35
+     }
+    }
+   ]
+  }
+ ],
+ "probes": [
+  {
+   "id": "timeout_unknown",
+   "question": "A write times out. Is it reported as unknown, and is it left alone?",
+   "observed": "receipt status \"unknown\", handler called 1 time(s)",
+   "meetsSpec": true,
+   "finding": "Meets the spec: the runtime does not repeat a write whose outcome is unknown."
+  },
+  {
+   "id": "not_sent_unknown",
+   "question": "The partner is unreachable and nothing was sent. Is that a safe failure?",
+   "observed": "receipt status \"unknown\" for \"Action bridge unavailable. Check framing policy, callerOrigi…\"",
+   "meetsSpec": true,
+   "precise": false,
+   "finding": "Over-cautious: a definite 'not sent' is reported as unknown, so the visitor cannot tell it is safe to try again."
+  },
+  {
+   "id": "repeat_new_id",
+   "question": "After an unknown outcome the model calls the same write again. Can the site tell it is a repeat?",
+   "observed": "2 distinct request ids, 2 job(s) on a site that deduplicates by request id",
+   "meetsSpec": true,
+   "precise": false,
+   "finding": "Gap: every tool call gets a fresh request id, so deduplicating by request id cannot catch a repeat. The write needs a key that comes from the visitor's intent."
+  }
+ ]
+}
