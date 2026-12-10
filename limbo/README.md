@@ -25,7 +25,7 @@ whether that rule actually keeps visitors safe, and what else a caller needs.
 - **Reference runtime probes:** three probes call the challenge's own runtime code
   (`runtime/`, copied unchanged from the agentify-website skill) with a demo action and
   no model.
-- **Assistant:** a one-agent network (`limbo_guide`) with three website tools. Other
+- **Assistant:** a one-agent network (`limbo_guide`) with four website tools. Other
   agentic websites can call it; its bridge shares only deterministic reads.
 
 ## Findings so far
